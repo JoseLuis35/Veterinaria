@@ -1,0 +1,56 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Elefante Veterinaria</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}" />
+  </head>
+  <body class="pagina-doctores">
+    <header class="navbar">
+      <img
+        src="{% static 'imagenes/LOGO.png' %}"
+        alt="Logo Elefante Veterinaria"/>
+      <nav>
+        <a href="{% url 'index' %}">Inicio</a>
+        <a href="{% url 'doctores' %}">Nuestros doctores</a>
+        <a href="{% url 'servicios' %}">Servicios</a>
+        <a href="{% url 'productos' %}">Productos</a>
+        <a href="{% url 'sucursales' %}">Sucursales</a>
+      </nav>
+    </header>
+
+    <h1>Nuestros Doctores</h1>
+
+    <p>Conoce al equipo de especialistas que cuida la salud de tus mascotas.</p>
+
+    <div>
+        <h2>Dr. Juan Pérez</h2>
+        <img src="{% static 'imagenes/doctor1.jpg' %}" alt="Doctor veterinario">
+        <p>Especialista en medicina general para perros y gatos.</p>
+    </div>
+
+    <div>
+        <h2>Dra. Ana López</h2>
+        <img src="{% static 'imagenes/doctor2.jpg' %}" alt="Doctora veterinaria">
+        <p>Especialista en cirugía y cuidado de animales pequeños.</p>
+    </div>
+
+    <br>
+    <h3>Datos de nuestros doctores:</h3>
+    <div class="doctores">
+        {% for a in doctores %}
+            <div>
+                <h3>{{ a.nombre }}</h3>
+                <p><strong>Dirección:</strong> {{ a.especialidad }}</p>
+                <p><strong>Teléfono:</strong> {{ a.sucursal }}</p>
+            </div>
+        {% endfor %}
+    </div>
+    <br>
+
+    <footer>
+      <p>&copy; 2026 - Facultad de Contaduría Pública y Administración</p>
+    </footer>
+  </body>
+</html>
